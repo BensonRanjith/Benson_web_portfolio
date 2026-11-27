@@ -6,6 +6,9 @@
 <meta name="description" content="Benson Ranjith K — Software Engineer, AI/ML practitioner and next-generation mobility innovator.">
 <title>Benson Ranjith K — Portfolio</title>
 
+<!-- Replace this dummy URL with your favicon image URL (PNG, ICO, or SVG). -->
+<link rel="icon" href="https://example.com/your-favicon.png" type="image/png">
+
 <!-- Handwritten + clean supporting typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,25 +74,13 @@ body::before{
   background:
     radial-gradient(ellipse at 15% 24%, transparent 0 8%, rgba(75,60,40,.07) 8.3%, transparent 9% 100%),
     radial-gradient(ellipse at 78% 65%, transparent 0 11%, rgba(75,60,40,.05) 11.3%, transparent 12% 100%),
-    repeating-linear-gradient(174deg, transparent 0 85px, rgba(75,60,40,.045) 86px, transparent 88px 155px),
-    repeating-linear-gradient(7deg, transparent 0 120px, rgba(255,255,255,.34) 122px, transparent 125px 205px);
+    /* Diagonal wrinkle strokes removed; subtle paper grain remains. */
+    radial-gradient(ellipse at 50% 50%, transparent 0 98%, rgba(255,255,255,.08) 100%);
   filter:blur(.35px);
   mix-blend-mode:multiply;
 }
 
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:9997;
-  opacity:.18;
-  background:
-    linear-gradient(105deg, transparent 0 22%, rgba(80,65,45,.10) 22.1%, transparent 22.5% 100%),
-    linear-gradient(72deg, transparent 0 68%, rgba(80,65,45,.07) 68.1%, transparent 68.5% 100%),
-    linear-gradient(13deg, transparent 0 48%, rgba(255,255,255,.35) 48.2%, transparent 48.7% 100%);
-  transform:rotate(-.12deg);
-}
+/* Removed the diagonal vintage overlay to keep the paper background clean. */
 
 /* ---------------- NAV ---------------- */
 nav{
@@ -916,12 +907,14 @@ section:not(#hero){
 
 
 /* ---------------- SKILL POPUP ---------------- */
-.skill-clickable{
+.skill-clickable,
+.project-keyword-clickable{
   cursor:pointer;
   position:relative;
 }
 
-.skill-clickable::after{
+.skill-clickable::after,
+.project-keyword-clickable::after{
   content:"";
   position:absolute;
   left:5%;
@@ -933,7 +926,8 @@ section:not(#hero){
   transition:.2s;
 }
 
-.skill-clickable:hover::after{
+.skill-clickable:hover::after,
+.project-keyword-clickable:hover::after{
   opacity:1;
 }
 
@@ -1256,6 +1250,232 @@ footer{
   .doodle-car,.doodle-terminal,.doodle-screwdriver{opacity:.55}
   .doodle-gear{top:60%}
   .doodle-screw{right:5%;top:44%}
+}
+
+/* ---------------- RESPONSIVE LAYOUT SAFEGUARDS ---------------- */
+/* These overrides prevent overflow and collisions at intermediate widths,
+   unusual aspect ratios, browser zoom levels, and narrow devices. */
+*, *::before, *::after{
+  min-width:0;
+}
+
+img, svg{
+  max-width:100%;
+}
+
+.hero-content,
+.hero-inner,
+.about-grid > *,
+.skills-grid > *,
+.projects-grid > *,
+.timeline-item,
+.notebook-card-inner{
+  min-width:0;
+}
+
+.hero-name,
+.hero-role,
+.hero-desc,
+.section-title,
+.project-title,
+.project-desc,
+.patent-title,
+.info-val,
+.timeline-role,
+.timeline-points li{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+
+.nav-links a,
+.btn,
+.contact-link{
+  white-space:normal;
+}
+
+@media (min-width:851px) and (max-width:1150px){
+  nav{
+    width:96%;
+    gap:16px;
+    padding-inline:16px;
+  }
+
+  .nav-links{
+    gap:clamp(10px,1.5vw,20px);
+  }
+
+  .nav-links a{font-size:clamp(14px,1.35vw,17px)}
+  .nav-status{font-size:9px}
+
+  section{padding-left:clamp(28px,4vw,55px);padding-right:clamp(28px,4vw,55px)}
+
+  .hero-inner{
+    grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);
+    gap:clamp(24px,4vw,50px);
+  }
+
+  .hero-name{
+    font-size:clamp(64px,8.2vw,100px);
+    letter-spacing:-3px;
+  }
+
+  .portrait-paper{width:min(300px,100%)}
+  .about-grid{gap:clamp(24px,4vw,45px)}
+}
+
+@media (max-width:850px){
+  nav{
+    width:calc(100% - 24px);
+    gap:12px;
+  }
+
+  .nav-links{
+    flex:1 1 auto;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    row-gap:5px;
+  }
+
+  .hero-inner{
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(32px,7vw,55px);
+  }
+
+  .hero-content{width:100%}
+  .hero-name{max-width:100%;font-size:clamp(58px,12vw,100px)}
+  .hero-role,.hero-desc{max-width:100%}
+
+  .about-grid,
+  .skills-grid,
+  .projects-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .notebook-card,
+  .skill-category,
+  .project-card,
+  .patent-banner{
+    min-width:0;
+  }
+}
+
+@media (max-width:540px){
+  html{scroll-padding-top:76px}
+
+  nav{
+    min-height:54px;
+    padding:8px 10px;
+    align-items:center;
+  }
+
+  .nav-links{
+    gap:clamp(8px,3vw,15px);
+  }
+
+  .nav-links a{font-size:clamp(13px,3.6vw,15px)}
+
+  main{width:100%}
+
+  section{
+    padding-left:clamp(16px,5vw,22px);
+    padding-right:clamp(16px,5vw,22px);
+  }
+
+  #hero{
+    min-height:0;
+    padding-top:clamp(105px,25vw,125px);
+    padding-bottom:55px;
+  }
+
+  .hero-kicker{
+    max-width:100%;
+    font-size:clamp(18px,5vw,22px);
+    line-height:1.25;
+  }
+
+  .hero-name{
+    font-size:clamp(48px,14.5vw,76px);
+    line-height:.9;
+    letter-spacing:-1.5px;
+    transform:none;
+  }
+
+  .hero-name span{
+    margin-left:5px;
+    margin-top:10px;
+  }
+
+  .hero-role{
+    margin-top:24px;
+    font-size:clamp(17px,4.7vw,20px);
+    line-height:1.25;
+    transform:none;
+  }
+
+  .hero-desc{
+    font-size:clamp(16px,4.2vw,18px);
+    line-height:1.5;
+  }
+
+  .hero-stats{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .stat-item{
+    min-width:0;
+    padding-right:6px;
+  }
+
+  .stat-num{font-size:clamp(25px,7vw,33px)}
+  .stat-num span{font-size:clamp(15px,4.5vw,20px)}
+  .stat-label{font-size:clamp(7px,2vw,9px);letter-spacing:.35px;line-height:1.35}
+
+  .hero-cta{gap:12px}
+  .btn{font-size:16px;padding:9px 13px}
+
+  .portrait-wrap{width:min(100%,290px)}
+  .portrait-paper{width:100%}
+  .portrait-note{left:0;max-width:100%}
+
+  .info-row{gap:5px;flex-wrap:wrap}
+  .info-val{text-align:left;max-width:100%}
+
+  .timeline{padding-left:30px}
+  .timeline-item{padding-left:12px}
+  .timeline-dot{left:-29px}
+  .timeline-meta{line-height:1.5;overflow-wrap:anywhere}
+  .timeline-role{font-size:clamp(27px,8vw,35px)}
+
+  .project-card{padding:22px;min-height:0}
+  .project-title{max-width:88%;font-size:clamp(24px,7vw,29px)}
+  .project-desc{font-size:16px}
+  .project-tag{line-height:1.5;overflow-wrap:anywhere}
+
+  .patent-banner{padding:20px}
+  .patent-title{font-size:clamp(23px,6.5vw,29px)}
+  .patent-num{overflow-wrap:anywhere}
+
+  .contact-link{overflow-wrap:anywhere}
+  footer{width:100%;padding-inline:18px}
+}
+
+@media (max-width:360px){
+  .nav-logo{font-size:21px}
+  .nav-links{gap:7px}
+  .nav-links a{font-size:12px}
+  .hero-name{font-size:clamp(43px,13.5vw,52px)}
+  .hero-stats{gap:5px}
+  .stat-num{font-size:24px}
+  .stat-num span{font-size:14px}
+  .stat-label{font-size:6.5px}
+  .hero-cta{flex-direction:column;align-items:flex-start}
+}
+
+@media (max-height:520px) and (min-width:851px){
+  #hero{min-height:0;padding-top:125px;padding-bottom:70px}
+  .hero-inner{align-items:start}
 }
 
 /* ---------------- REVEAL ---------------- */
@@ -1880,8 +2100,8 @@ footer{
         to reduce false positives on diverse industrial component surfaces.
       </p>
       <div class="project-metric">
-        <span class="metric-chip">92% Detection Rate</span>
-        <span class="metric-chip">-25% False Positives</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="92% Detection Rate" data-description="The model correctly identified cracks in 92% of the evaluated samples.">92% Detection Rate</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="-25% False Positives" data-description="Data augmentation and model tuning reduced incorrect crack alerts by 25%.">-25% False Positives</span>
       </div>
     </article>
 
@@ -1895,8 +2115,8 @@ footer{
         and REST APIs.
       </p>
       <div class="project-metric">
-        <span class="metric-chip">-30% Downtime</span>
-        <span class="metric-chip">+20% Efficiency</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="-30% Downtime" data-description="Predictive maintenance helped reduce equipment downtime by 30%.">-30% Downtime</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="+20% Efficiency" data-description="Earlier failure detection and monitoring improved operational efficiency by 20%.">+20% Efficiency</span>
       </div>
     </article>
 
@@ -1909,8 +2129,8 @@ footer{
         networks, ensuring secure and reliable vehicle communications.
       </p>
       <div class="project-metric">
-        <span class="metric-chip">SDN Security</span>
-        <span class="metric-chip">V2X Protection</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="SDN Security" data-description="Software-Defined Networking (SDN) separates network control from data forwarding, making traffic easier to manage and secure.">SDN Security</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="V2X Protection" data-description="Vehicle-to-Everything (V2X) protection helps secure communication between vehicles and surrounding infrastructure or devices.">V2X Protection</span>
       </div>
     </article>
 
@@ -1924,8 +2144,8 @@ footer{
         and summarization.
       </p>
       <div class="project-metric">
-        <span class="metric-chip">LangChain</span>
-        <span class="metric-chip">Multilingual NLP</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="LangChain" data-description="A framework for connecting language models with document loaders, retrieval, prompts, and other tools.">LangChain</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="Multilingual NLP" data-description="Natural language processing that can work with text across multiple languages, including German-language documents.">Multilingual NLP</span>
       </div>
     </article>
 
@@ -1940,9 +2160,9 @@ footer{
         evaluation. Reduced GPU memory consumption using QLoRA.
       </p>
       <div class="project-metric">
-        <span class="metric-chip">LoRA</span>
-        <span class="metric-chip">QLoRA</span>
-        <span class="metric-chip">Llama 3</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="LoRA" data-description="Low-Rank Adaptation fine-tunes a large model by training a small set of additional parameters instead of updating all its weights.">LoRA</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="QLoRA" data-description="A memory-efficient fine-tuning approach that quantizes the base model and trains low-rank adapters.">QLoRA</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="Llama 3" data-description="A family of large language models used for tasks such as question answering, summarization, and text generation.">Llama 3</span>
       </div>
     </article>
 
@@ -1957,9 +2177,9 @@ footer{
         matching, and clustering pipelines to construct canonical address hierarchies.
       </p>
       <div class="project-metric">
-        <span class="metric-chip">Graph Similarity</span>
-        <span class="metric-chip">ANN Search</span>
-        <span class="metric-chip">Embeddings</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="Graph Similarity" data-description="Compares entities using their relationships and neighboring connections in a graph, not just their text.">Graph Similarity</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="ANN Search" data-description="Approximate Nearest Neighbor search quickly retrieves records with similar vector embeddings from a large dataset.">ANN Search</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="Embeddings" data-description="Numerical representations of text or entities that allow semantic similarity comparisons.">Embeddings</span>
       </div>
     </article>
 
@@ -1974,9 +2194,9 @@ footer{
         route optimization, graph embeddings, predictive modeling, and scalability benchmarking.
       </p>
       <div class="project-metric">
-        <span class="metric-chip">GNNs</span>
-        <span class="metric-chip">OpenStreetMap</span>
-        <span class="metric-chip">ETA Prediction</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="GNNs" data-description="Graph Neural Networks learn from both node features and the relationships connecting nodes in a graph.">GNNs</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="OpenStreetMap" data-description="An open, community-maintained geographic dataset containing roads, paths, and other map features.">OpenStreetMap</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="ETA Prediction" data-description="Estimates a delivery arrival time using factors such as location, route, and road-network information.">ETA Prediction</span>
       </div>
     </article>
 
@@ -1991,9 +2211,9 @@ footer{
         BERT, DeBERTa, IndicBERT, and embeddings.
       </p>
       <div class="project-metric">
-        <span class="metric-chip">BERT</span>
-        <span class="metric-chip">DeBERTa</span>
-        <span class="metric-chip">IndicBERT</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="BERT" data-description="A transformer-based language model that understands words using their surrounding context.">BERT</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="DeBERTa" data-description="An enhanced BERT-style model that separates word content and position information to improve language understanding.">DeBERTa</span>
+        <span class="metric-chip project-keyword-clickable" data-keyword="IndicBERT" data-description="A language model designed to support natural language processing across Indian languages.">IndicBERT</span>
       </div>
     </article>
 
@@ -2198,12 +2418,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const skillModal = document.getElementById('skillModal');
   const skillModalTitle = document.getElementById('skillModalTitle');
   const skillModalText = document.getElementById('skillModalText');
+  const skillModalKicker = document.getElementById('skillModalKicker');
 
-  function openSkillModal(skill, description){
+  function openSkillModal(title, description, noteType){
     if(!skillModal || !skillModalTitle || !skillModalText) return;
 
-    skillModalTitle.textContent = skill;
+    skillModalTitle.textContent = title;
     skillModalText.textContent = description;
+    if(skillModalKicker) skillModalKicker.textContent = noteType;
     skillModal.classList.add('open');
     skillModal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
@@ -2221,7 +2443,18 @@ document.addEventListener('DOMContentLoaded', () => {
     skill.addEventListener('click', () => {
       openSkillModal(
         skill.dataset.skill || skill.textContent.trim(),
-        skill.dataset.description || 'A technology used in my engineering workflow.'
+        skill.dataset.description || 'A technology used in my engineering workflow.',
+        'Quick Note · Tech Stack'
+      );
+    });
+  });
+
+  document.querySelectorAll('.project-keyword-clickable').forEach(keyword => {
+    keyword.addEventListener('click', () => {
+      openSkillModal(
+        keyword.dataset.keyword || keyword.textContent.trim(),
+        keyword.dataset.description || 'A concept used in this project.',
+        'Quick Note · Project Keyword'
       );
     });
   });
@@ -2253,7 +2486,7 @@ if(portrait && portraitHint){
   <div class="skill-modal-backdrop" data-close-skill></div>
   <div class="skill-modal-card" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
     <button class="skill-modal-close" type="button" aria-label="Close" data-close-skill>×</button>
-    <div class="skill-modal-kicker">Quick Note</div>
+    <div class="skill-modal-kicker" id="skillModalKicker">Quick Note</div>
     <h3 id="skillModalTitle">Skill</h3>
     <p id="skillModalText"></p>
     <div class="skill-modal-line"></div>
